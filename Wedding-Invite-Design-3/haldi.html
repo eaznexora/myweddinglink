@@ -123,6 +123,207 @@
             margin-top: 6px;
             font-weight: 400;
         }
+        /* Date & Time Summary */
+        .datetime-summary {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            margin-top: 30px;
+            gap: 20px;
+        }
+        .datetime-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+        }
+        .datetime-icon-wrapper {
+            background-color: #f1dfbc; /* Soft pastel cream */
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .datetime-icon {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+        .datetime-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            color: #3e2723;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+        .datetime-divider {
+            width: 1px;
+            height: 45px;
+            background-color: #d49b18;
+            opacity: 0.2;
+        }
+
+        /* Save to Calendar CTA */
+        .save-calendar-btn {
+            background-color: #c88c14; /* Golden yellow */
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            width: 90%;
+            max-width: 380px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 500;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+            box-shadow: 0 4px 10px rgba(200, 140, 20, 0.25);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* Generic Card Styling */
+        .info-card {
+            background-color: #fffdf7;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 380px;
+            padding: 18px;
+            margin-top: 20px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+            border: 1px solid rgba(212, 155, 24, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Dress Code Card */
+        .dress-code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 12px;
+        }
+        .dress-code-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #3e2723;
+            margin: 0;
+        }
+        .color-swatches {
+            display: flex;
+            gap: 6px;
+        }
+        .swatch {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        .swatch-yellow { background-color: #e8a716; }
+        .swatch-cream { background-color: #f8e7c9; }
+        .card-divider {
+            width: 100%;
+            height: 1px;
+            background-color: #d49b18;
+            opacity: 0.2;
+            margin-bottom: 15px;
+        }
+        .dress-code-body {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .dress-icon {
+            width: 40px;
+            height: auto;
+            object-fit: contain;
+        }
+        .dress-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            color: #3e2723;
+            line-height: 1.3;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Map Card */
+        .map-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            color: #3e2723;
+            margin: 0 0 12px 0;
+            font-weight: 600;
+            text-align: center;
+        }
+        .map-frame-container {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 160px;
+            margin-bottom: 15px;
+            background-color: #eaeaea; /* Placeholder bg */
+        }
+        .map-frame-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .map-action-btn {
+            background-color: #c88c14;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            width: 100%;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(200, 140, 20, 0.25);
+            box-sizing: border-box;
+        }
+
+        /* Bottom Action Buttons */
+        .action-pills-container {
+            display: flex;
+            gap: 15px;
+            width: 90%;
+            max-width: 380px;
+            margin-top: 25px;
+            margin-bottom: 50px; /* Padding before bottom of screen */
+        }
+        .action-pill {
+            flex: 1;
+            background-color: #f1dfbc; /* Soft warm cream/gold */
+            color: #3e2723;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .action-icon {
+            font-size: 18px;
+        }
     </style>
 </head>
 <body>
@@ -157,6 +358,69 @@
                         <span class="timer-label">Sec</span>
                     </div>
                 </div>
+            </div>
+
+            <!-- Date & Time Row -->
+            <div class="datetime-summary">
+                <div class="datetime-col">
+                    <div class="datetime-icon-wrapper">
+                        <img src="Calendar.png" alt="Date" class="datetime-icon">
+                    </div>
+                    <span class="datetime-text">23 May<br>2026</span>
+                </div>
+                <div class="datetime-divider"></div>
+                <div class="datetime-col">
+                    <div class="datetime-icon-wrapper">
+                        <img src="Time.png" alt="Time" class="datetime-icon">
+                    </div>
+                    <span class="datetime-text">07:00PM<br>Onwards</span>
+                </div>
+            </div>
+
+            <!-- Save to Calendar -->
+            <a href="#" class="save-calendar-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                Save to Calendar
+            </a>
+
+            <!-- Dress Code Card -->
+            <div class="info-card">
+                <div class="dress-code-header">
+                    <h3 class="dress-code-title">Dress Code</h3>
+                    <div class="color-swatches">
+                        <div class="swatch swatch-yellow"></div>
+                        <div class="swatch swatch-cream"></div>
+                    </div>
+                </div>
+                <div class="card-divider"></div>
+                <div class="dress-code-body">
+                    <img src="Dress.png" alt="Dress Code" class="dress-icon">
+                    <p class="dress-text">We would love to see you in shades of Yellow or Pastel</p>
+                </div>
+            </div>
+
+            <!-- Map Card -->
+            <div class="info-card">
+                <h3 class="map-title">Zam Zam Hall, Vashi, Navi Mumbai</h3>
+                <div class="map-frame-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.793393165313!2d72.99616231505527!3d19.0727768870899!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c1340156cb2f%3A0xc3f5b721869e80e!2sZam%20Zam%20Hall!5e0!3m2!1sen!2sin!4v1682333647464!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/rA7tBExoB2jN7Ghw8" target="_blank" class="map-action-btn">
+                    <span>View In Map</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="action-pills-container">
+                <a href="#" class="action-pill">
+                    Share
+                    <svg class="action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                </a>
+                <a href="tel:+919967589330" class="action-pill">
+                    Contact
+                    <svg class="action-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3e2723" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </a>
             </div>
         </div>
     </div>
