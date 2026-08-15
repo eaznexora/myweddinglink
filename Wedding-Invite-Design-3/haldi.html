@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haldi Ceremony Details</title>
+    <!-- Use the same fonts as index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #f6f1e3;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .haldi-page-container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-image: url('popu-up-bg.png');
+            background-size: cover;
+            background-position: top center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .haldi-banner {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        .haldi-content {
+            padding: 30px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .haldi-title-primary {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px;
+            color: #64493e; /* Dark warm brown */
+            margin: 0;
+            line-height: 1;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        .haldi-title-secondary {
+            font-family: 'Great Vibes', cursive;
+            font-size: 56px;
+            color: #ce9b11; /* Warm gold */
+            margin: 0;
+            line-height: 1;
+            margin-top: -15px;
+            font-weight: 400;
+        }
+        .haldi-description {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            color: #4a3831;
+            margin-top: 30px;
+            line-height: 1.4;
+            font-weight: 600;
+            padding: 0 25px; /* Balanced padding */
+        }
+        
+        .countdown-widget-container {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 40px;
+            width: 90%;
+            max-width: 380px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06), 0 2px 10px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .countdown-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            color: #7b7167;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .timer-grid {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            width: 100%;
+        }
+        .timer-block {
+            background-color: #d19a22; /* Warm golden-yellow */
+            border-radius: 6px;
+            width: 70px;
+            height: 75px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: 0 4px 8px rgba(209, 154, 34, 0.2);
+        }
+        .timer-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 1;
+        }
+        .timer-label {
+            font-family: sans-serif;
+            font-size: 11px;
+            text-transform: capitalize;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+    <div class="haldi-page-container">
+        <img src="Haldi-Banner.png" alt="Haldi Banner" class="haldi-banner">
+        
+        <div class="haldi-content">
+            <h1 class="haldi-title-primary">Haldi</h1>
+            <h2 class="haldi-title-secondary">Ceremony</h2>
+            
+            <p class="haldi-description">
+                The Haldi ceremony is a beautiful tradition that marks the beginning of our wedding celebrations. Join us as we smear love, laughter and turmeric, blessing the couple with happiness and glow.
+            </p>
+            
+            <div class="countdown-widget-container">
+                <div class="countdown-title">Counting Down to Haldi</div>
+                <div class="timer-grid">
+                    <div class="timer-block">
+                        <span class="timer-number" id="days">00</span>
+                        <span class="timer-label">Days</span>
+                    </div>
+                    <div class="timer-block">
+                        <span class="timer-number" id="hours">00</span>
+                        <span class="timer-label">Hours</span>
+                    </div>
+                    <div class="timer-block">
+                        <span class="timer-number" id="mins">00</span>
+                        <span class="timer-label">Mins</span>
+                    </div>
+                    <div class="timer-block">
+                        <span class="timer-number" id="secs">00</span>
+                        <span class="timer-label">Sec</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set the date we're counting down to
+        // Example: May 23, 2026 19:00:00 (Matches the date in index.html)
+        var countDownDate = new Date("May 23, 2026 19:00:00").getTime();
+
+        var x = setInterval(function() {
+            var now = new Date().getTime();
+            var distance = countDownDate - now;
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("mins").innerHTML = "00";
+                document.getElementById("secs").innerHTML = "00";
+                return;
+            }
+
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("mins").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("secs").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+    </script>
+</body>
+</html>
