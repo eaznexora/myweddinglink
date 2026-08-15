@@ -140,18 +140,17 @@
             flex: 1;
         }
         .datetime-icon-wrapper {
-            background-color: #f1dfbc; /* Soft pastel cream */
-            border-radius: 50%;
+            background-color: transparent;
             width: 45px;
             height: 45px;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
         .datetime-icon {
-            width: 20px;
-            height: 20px;
+            width: 32px;
+            height: 32px;
             object-fit: contain;
         }
         .datetime-text {
@@ -453,6 +452,14 @@
             document.getElementById("mins").innerHTML = minutes < 10 ? "0" + minutes : minutes;
             document.getElementById("secs").innerHTML = seconds < 10 ? "0" + seconds : seconds;
         }, 1000);
+
+        // Smooth Parallax Effect for Background
+        window.addEventListener('scroll', function() {
+            var scrollPosition = window.pageYOffset;
+            var container = document.querySelector('.haldi-page-container');
+            // Parallax effect: moves background slower than content
+            container.style.backgroundPositionY = (scrollPosition * 0.4) + 'px';
+        });
     </script>
 </body>
 </html>
