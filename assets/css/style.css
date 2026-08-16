@@ -302,6 +302,14 @@ nav {
 /* Lenis Smooth Scroll */
 html.lenis, html.lenis body {
   height: auto;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+body {
+  width: 100%;
+  overflow-x: clip;
+  position: relative;
 }
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
