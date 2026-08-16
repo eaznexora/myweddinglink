@@ -939,36 +939,45 @@
 <!-- Lenis Smooth Scroll -->
 <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
 <script>
-// Initialize Lenis
-const lenis = new Lenis({
-  duration: 1.2,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Smooth easeOutExpo
-  orientation: 'vertical',
-  gestureOrientation: 'vertical',
-  smoothWheel: true,
-  wheelMultiplier: 1,
-  touchMultiplier: 1.5,
-  infinite: false,
-});
+document.addEventListener('DOMContentLoaded', () => {
+  // Register GSAP plugins
+  gsap.registerPlugin(ScrollTrigger);
 
-// Sync Lenis with GSAP ScrollTrigger
-lenis.on('scroll', ScrollTrigger.update);
+  // Initialize Lenis
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    orientation: 'vertical',
+    gestureOrientation: 'vertical',
+    smoothWheel: true,
+    touchMultiplier: 1.5,
+  });
 
-gsap.ticker.add((time) => {
-  lenis.raf(time * 1000);
-});
+  // Link Lenis scroll to ScrollTrigger
+  lenis.on('scroll', ScrollTrigger.update);
 
-gsap.ticker.lagSmoothing(0);
+  // Synchronize GSAP ticker with Lenis
+  gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+  });
 
-document.querySelectorAll('a[href^="#"], .move-to-top-btn').forEach((anchor) => {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = this.getAttribute('href');
-    if (target === '#' || !target || this.classList.contains('move-to-top-btn')) {
-      lenis.scrollTo(0, { duration: 1.5 });
-    } else {
-      lenis.scrollTo(target, { duration: 1.5 });
-    }
+  gsap.ticker.lagSmoothing(0);
+
+  // Refresh ScrollTrigger calculations after full load
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+  });
+
+  document.querySelectorAll('a[href^="#"], .move-to-top-btn').forEach((anchor) => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = this.getAttribute('href');
+      if (target === '#' || !target || this.classList.contains('move-to-top-btn')) {
+        lenis.scrollTo(0, { duration: 1.5 });
+      } else {
+        lenis.scrollTo(target, { duration: 1.5 });
+      }
+    });
   });
 });
 </script>
